@@ -1,12 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Management System</title>
-</head>
-<body>
-    <h1>Student Management System</h1>
-    <p>System setup successful.</p>
-</body>
-</html>
+export default {
+  async fetch(request, env) {
+    const result = await env.DB
+      .prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")
+      .all();
+
+    return new Response(
+      JSON.stringify({
+        message: "Student Management Worker is connected to D1",
+        tables: result.results
+      }, null, 2),
+      {
+        headers: {
+          "Content-Type": "application/json"
+        }
+      }
+    );
+  }
+};
